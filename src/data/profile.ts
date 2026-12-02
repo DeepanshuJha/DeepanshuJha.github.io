@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 // All site content lives here. Edit this file to update the site.
-// Items marked TODO could not be read from public LinkedIn — fill them in.
+// Items marked TODO are hidden on the page until filled in.
 // ─────────────────────────────────────────────────────────────
 
 export const profile = {
@@ -11,8 +11,8 @@ export const profile = {
   tagline:
     "I build AI-powered products and the reliable, high-scale systems behind them — from stock-broking platforms to LLM agents.",
   about: [
-    "I'm an AI engineer at Korza, based in Bengaluru. I like turning messy, high-stakes problems into clean, dependable systems. Before Korza I shipped products at Flipkart and on PhonePe's Share.Market stock-broking team.",
-    "I'm a competitive programmer at heart — I care about data structures, low-level design, and code that holds up under load. Outside work I experiment with AI agents, trading systems, and help engineers with resumes and interview prep.",
+    "I'm an AI engineer at Korza, based in Bengaluru, with 6+ years of building high-scale systems. Before Korza I was a Team Lead on PhonePe's Share.Market stock-broking app, where I led onboarding for 1M+ trading accounts and built multi-agent LLM tooling for code review and failure diagnosis.",
+    "Earlier I was at Flipkart, where I led the Health+ platform serving 5M users, and at Airbus. I'm a competitive programmer at heart: I care about data structures, low-level design, and code that holds up under load.",
   ],
   email: "", // TODO: add a public contact email, e.g. "you@gmail.com"
   resumeUrl: "", // TODO: drop resume.pdf in /public and set to "/resume.pdf"
@@ -31,34 +31,66 @@ export type Job = {
   tags?: string[];
 };
 
-// TODO: titles, dates and bullets were not visible on public LinkedIn — please confirm.
 export const experience: Job[] = [
   {
     company: "Korza",
     title: "AI Engineer",
-    period: "Present",
+    period: "Oct 2026 – Present",
     location: "Bengaluru",
-    points: ["TODO: the AI systems you build at Korza and their impact."],
+    points: [], // TODO: add 1–3 bullets on what you're building at Korza
   },
   {
     company: "PhonePe — Share.Market",
-    title: "Software Engineer",
-    period: "TODO",
+    title: "Team Lead",
+    period: "Mar 2024 – Sep 2026",
     location: "Bengaluru",
     points: [
-      "Worked on Share.Market, PhonePe's stock-broking platform.",
-      "TODO: a measurable win (latency, scale, a feature you owned).",
+      "Led a team of 5 engineers to overhaul onboarding for 1M+ trading accounts, lifting KYC conversion from 40% to 90%.",
+      "Built a multi-agent CI/CD system for autonomous code review, bug triage and security scanning, using LLM-as-Judge for reliable output.",
+      "Built a RAG context agent with FAISS semantic search over internal docs and repository history, cutting failure-diagnosis time by 30%.",
+      "Built an off-heap RocksDB cache that cut service-to-service latency from 100ms to 2–5ms.",
+      "Led a zero-downtime, zero-data-loss migration of 10M user KYC records from PhonePe to Share.Market.",
+      "Scaled the onboarding API to 10,000 RPS (3x throughput) and kept 8 core services at 99.99% uptime with dual-region disaster recovery.",
+      "Added fraud detection to login and 2FA, cutting fraud incidents by 30% and blocking 500+ fraudulent users a day.",
     ],
+    tags: ["Java", "LangGraph", "RAG", "FAISS", "RocksDB", "Docker"],
+  },
+  {
+    company: "Flipkart Health+",
+    title: "Senior Software Engineer",
+    period: "Jan 2022 – Jan 2024",
+    location: "Bengaluru",
+    points: [
+      "Led development of the Flipkart Health+ platform serving 5M users, including a server-driven UI and a user-cohort rule engine.",
+      "Cut homepage load time from 2s to under 500ms.",
+      "Built a microservice handling 20,000 RPM at 40ms latency, and moved services to gRPC, halving payload size and doubling throughput.",
+      "Built an A/B experimentation platform used by 15 teams, cutting feature-testing time by 60%.",
+      "Scaled the platform to 50,000 RPM while reducing infrastructure costs by 20%.",
+    ],
+    tags: ["Java", "gRPC", "Microservices", "A/B Testing"],
   },
   {
     company: "Flipkart",
-    title: "SDE-1",
-    period: "TODO",
+    title: "Software Engineer",
+    period: "Apr 2021 – Dec 2021",
     location: "Bengaluru",
     points: [
-      "Won 1st place at the Flipkart Health+ Hackathon 2023.",
-      "TODO: team and key contributions.",
+      "Built digital fulfillment and warehouse systems for zero-priced digital products (FK Digital Freebie), shipped 2 months ahead of Flipkart's flagship annual sale.",
+      "Built an e-gift-voucher fraud-detection PoC on BigchainDB with a team of 6; the system is now used by the fraud team.",
+      "Reached 95% unit-test coverage with Mockito across fulfillment and warehouse services.",
     ],
+    tags: ["Java", "Mockito", "BigchainDB"],
+  },
+  {
+    company: "Airbus Group India",
+    title: "Software Engineer",
+    period: "Aug 2020 – Mar 2021",
+    location: "Bengaluru",
+    points: [
+      "Built a UiPath automation bot that processes millions of SAP transactions, a 100x increase in throughput.",
+      "Turned raw SAP data into actionable business insights.",
+    ],
+    tags: ["UiPath", "SAP"],
   },
 ];
 
@@ -123,23 +155,23 @@ export const achievements: string[] = [
   "1st place — Flipkart Health+ Hackathon 2023",
   "Ranked 11th of 2,500 — Cohesity TopCoder Challenge",
   "Top 15 in India — CSI InApp National Student Project 2019",
-  "2nd place — AIT-UGCON Amalgam Project Competition",
-  "Published research on keystroke dynamics (JECA, 2020)",
-  "HackerRank Problem Solving (Advanced) certified",
+  "Published: User Classification in Keystroke Dynamics Using Autoencoder & SVC (JECA, 2020)",
+  "Flipkart Certified Kubernetes Developer",
+  "Certified Blockchain Architect — Blockchain Council",
 ];
 
-// TODO: adjust to your real stack
 export const skills: Record<string, string[]> = {
-  Languages: ["Java", "TypeScript", "JavaScript", "Python", "C++"],
-  Backend: ["Spring Boot", "Node.js", "REST APIs", "Microservices", "Kafka"],
-  Frontend: ["React", "Tailwind CSS", "HTML/CSS"],
-  "Data & Infra": ["MySQL", "MongoDB", "Redis", "Docker", "AWS"],
-  Fundamentals: ["Data Structures & Algorithms", "System Design", "LLD"],
+  "AI & LLMs": ["LLM agents", "LangGraph", "RAG", "FAISS", "Vector databases", "LLM-as-Judge", "GenAI tooling"],
+  Languages: ["Java", "Python", "C++", "C", "JavaScript"],
+  Backend: ["Spring Boot", "Spring WebFlux", "Dropwizard", "gRPC", "Microservices", "Kafka", "RabbitMQ", "Node.js"],
+  Data: ["Redis", "MongoDB", "CosmosDB", "MSSQL", "RocksDB"],
+  "Cloud & DevOps": ["GCP", "AWS", "Kubernetes", "Docker", "CI/CD", "New Relic", "Maven", "Gradle", "Git"],
+  "Frontend & Testing": ["React", "Mockito", "Unit testing", "OOP"],
 };
 
 export const education = {
   school: "Army Institute of Technology, Pune",
-  degree: "B.E., Computer Engineering", // TODO: confirm degree name
+  degree: "B.E. in Computer Science",
   period: "2016 – 2020",
   note: "CGPA 9.36 / 10 · Branch Head, Computer Dept.",
 };
