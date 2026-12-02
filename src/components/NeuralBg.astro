@@ -1,0 +1,83 @@
+---
+// Subtle drifting neural-network canvas that reacts to the pointer.
+// Place inside a `relative` container; it fills the full viewport width.
+---
+
+<canvas id="neural-bg" aria-hidden="true"></canvas>
+
+<style>
+  #neural-bg {
+    position: absolute; top: 0; bottom: 0;
+    left: calc(50% - 50vw); width: 100vw; height: 100%;
+    pointer-events: none; z-index: 0;
+    -webkit-mask-image: linear-gradient(to bottom, #000 70%, transparent);
+    mask-image: linear-gradient(to bottom, #000 70%, transparent);
+  }
+</style>
+
+<script>
+  const c = document.getElementById("neural-bg") as HTMLCanvasElement | null;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (c && !reduced) {
+    const ctx = c.getContext("2d")!;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    let W = 0, H = 0, accent = "#2dd4bf", visible = true;
+
+    const readAccent = () => {
+      accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || accent;
+    };
+    const resize = () => {
+      W = c.width = c.offsetWidth * dpr;
+      H = c.height = c.offsetHeight * dpr;
+    };
+    resize();
+    readAccent();
+    addEventListener("resize", resize);
+    new MutationObserver(readAccent).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(c);
+
+    const N = Math.min(60, Math.floor((c.offsetWidth * c.offsetHeight) / 14000));
+    const pts = Array.from({ length: N }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      vx: (Math.random() - 0.5) * 0.25 * dpr, vy: (Math.random() - 0.5) * 0.25 * dpr,
+    }));
+    const mouse = { x: -1e9, y: -1e9 };
+    addEventListener("pointermove", (e) => {
+      const r = c.getBoundingClientRect();
+      mouse.x = (e.clientX - r.left) * dpr;
+      mouse.y = (e.clientY - r.top) * dpr;
+    });
+
+    const draw = () => {
+      requestAnimationFrame(draw);
+      if (!visible) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = ctx.fillStyle = accent;
+      ctx.lineWidth = dpr * 0.8;
+      const max = 140 * dpr;
+      for (const p of pts) {
+        p.x = (p.x + p.vx + W) % W;
+        p.y = (p.y + p.vy + H) % H;
+      }
+      for (let i = 0; i < N; i++) {
+        for (let j = i + 1; j < N; j++) {
+          const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+          if (d < max) {
+            ctx.globalAlpha = (1 - d / max) * 0.28;
+            ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
+        if (dm < max * 1.4) {
+          ctx.globalAlpha = (1 - dm / (max * 1.4)) * 0.5;
+          ctx.beginPath(); ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      ctx.globalAlpha = 0.55;
+      for (const p of pts) { ctx.beginPath(); ctx.arc(p.x, p.y, 1.5 * dpr, 0, Math.PI * 2); ctx.fill(); }
+      ctx.globalAlpha = 1;
+    };
+    draw();
+  }
+</script>

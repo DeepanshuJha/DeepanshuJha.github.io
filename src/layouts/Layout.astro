@@ -31,10 +31,15 @@ const base = import.meta.env.BASE_URL;
         try { t = localStorage.getItem("theme"); } catch {}
         const dark = t ? t === "dark" : !window.matchMedia("(prefers-color-scheme: light)").matches;
         document.documentElement.classList.toggle("dark", dark);
+        let seen = false;
+        try { seen = sessionStorage.getItem("intro-seen") === "1"; } catch {}
+        if (seen || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("intro-seen");
+        }
       })();
     </script>
   </head>
-  <body class="min-h-screen">
+  <body class="min-h-screen overflow-x-clip">
     <slot />
   </body>
 </html>

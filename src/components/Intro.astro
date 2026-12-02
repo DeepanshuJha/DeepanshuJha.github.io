@@ -1,0 +1,86 @@
+---
+// "Agent boot" intro: plays once per browser session, skippable,
+// and skipped entirely for prefers-reduced-motion.
+---
+
+<div id="intro" aria-hidden="true">
+  <div class="term" id="intro-term"></div>
+  <p class="hint">click or press any key to skip</p>
+</div>
+
+<style is:global>
+  #intro {
+    position: fixed; inset: 0; z-index: 100;
+    background: #050507; color: #e4e4e7;
+    display: flex; align-items: center; justify-content: center;
+    clip-path: inset(0 0 0 0);
+    transition: clip-path .7s cubic-bezier(.7, 0, .2, 1);
+  }
+  .intro-seen #intro { display: none; }
+  html.intro-playing { overflow: hidden; }
+  #intro.out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+  #intro .term {
+    font-family: var(--font-mono); font-size: 15px; line-height: 1.9;
+    width: min(560px, calc(100vw - 32px));
+  }
+  #intro .ok { color: #2dd4bf; }
+  #intro .dim { color: #71717a; }
+  #intro .caret {
+    display: inline-block; width: 8px; height: 1.1em; background: #2dd4bf;
+    vertical-align: -3px; animation: intro-blink 1s steps(1) infinite;
+  }
+  #intro .hint {
+    position: absolute; bottom: 28px; left: 0; right: 0; text-align: center;
+    font-family: var(--font-mono); font-size: 11px; color: #52525b; letter-spacing: .1em;
+  }
+  @keyframes intro-blink { 50% { opacity: 0; } }
+  @media (max-width: 480px) { #intro .term { font-size: 12.5px; } }
+</style>
+
+<script>
+  const el = document.getElementById("intro");
+  const term = document.getElementById("intro-term");
+  const root = document.documentElement;
+
+  if (el && term && !root.classList.contains("intro-seen")) {
+    root.classList.add("intro-playing");
+    try { sessionStorage.setItem("intro-seen", "1"); } catch {}
+
+    let skipped = false;
+    const skip = () => { skipped = true; };
+    el.addEventListener("click", skip);
+    window.addEventListener("keydown", skip, { once: true });
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+    const lines: [string, string][] = [
+      ["$ ", "boot deepanshu.ai"],
+      ["", "<span class='dim'>loading context ·</span> 6 yrs · 5 companies · 10M+ users"],
+      ["", "<span class='dim'>spawning agents ·</span> [planner] [retriever] [judge] <span class='ok'>✓</span>"],
+      ["", "<span class='dim'>eval ·</span> all checks passed <span class='ok'>✓</span>"],
+      ["", "<span class='ok'>ready.</span>"],
+    ];
+
+    (async () => {
+      for (const [prefix, text] of lines) {
+        if (skipped) break;
+        const row = document.createElement("div");
+        term.appendChild(row);
+        if (prefix) {
+          for (let i = 0; i <= text.length && !skipped; i++) {
+            row.innerHTML = `<span class='ok'>${prefix}</span>${text.slice(0, i)}<span class='caret'></span>`;
+            await sleep(28);
+          }
+          row.innerHTML = `<span class='ok'>${prefix}</span>${text}`;
+        } else {
+          await sleep(260);
+          row.innerHTML = text;
+        }
+      }
+      if (!skipped) await sleep(350);
+      el.classList.add("out");
+      root.classList.remove("intro-playing");
+      await sleep(750);
+      el.remove();
+    })();
+  }
+</script>
