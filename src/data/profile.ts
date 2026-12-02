@@ -5,13 +5,13 @@
 
 export const profile = {
   name: "Deepanshu Jha",
-  role: "Software Engineer",
+  role: "AI Engineer",
   location: "Bengaluru, India",
   // TODO: tweak the one-liner to your taste
   tagline:
-    "I build reliable, high-scale backend and full-stack systems — from stock-broking platforms to AI agents.",
+    "I build AI-powered products and the reliable, high-scale systems behind them — from stock-broking platforms to LLM agents.",
   about: [
-    "I'm a software engineer based in Bengaluru who enjoys turning messy, high-stakes problems into clean, dependable systems. I've shipped products at Flipkart and on PhonePe's Share.Market stock-broking team, and I'm currently building at Korza.",
+    "I'm an AI engineer at Korza, based in Bengaluru. I like turning messy, high-stakes problems into clean, dependable systems. Before Korza I shipped products at Flipkart and on PhonePe's Share.Market stock-broking team.",
     "I'm a competitive programmer at heart — I care about data structures, low-level design, and code that holds up under load. Outside work I experiment with AI agents, trading systems, and help engineers with resumes and interview prep.",
   ],
   email: "", // TODO: add a public contact email, e.g. "you@gmail.com"
@@ -35,10 +35,10 @@ export type Job = {
 export const experience: Job[] = [
   {
     company: "Korza",
-    title: "Software Engineer",
+    title: "AI Engineer",
     period: "Present",
     location: "Bengaluru",
-    points: ["TODO: what you build at Korza and the impact."],
+    points: ["TODO: the AI systems you build at Korza and their impact."],
   },
   {
     company: "PhonePe — Share.Market",
