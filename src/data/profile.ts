@@ -14,7 +14,7 @@ export const profile = {
     "I'm an AI engineer at Korza, based in Bengaluru, with 6+ years of building high-scale systems. Before Korza I was a Team Lead on PhonePe's Share.Market stock-broking app, where I led onboarding for 1M+ trading accounts and built multi-agent LLM tooling for code review and failure diagnosis.",
     "Earlier I was at Flipkart, where I led the Health+ platform serving 5M users, and at Airbus. I'm a competitive programmer at heart: I care about data structures, low-level design, and code that holds up under load.",
   ],
-  email: "", // TODO: add a public contact email, e.g. "you@gmail.com"
+  email: "deepanshu.kumar.jha@gmail.com",
   resumeUrl: "", // TODO: drop resume.pdf in /public and set to "/resume.pdf"
   links: {
     github: "https://github.com/DeepanshuJha",
@@ -37,7 +37,13 @@ export const experience: Job[] = [
     title: "AI Engineer",
     period: "Oct 2026 – Present",
     location: "Bengaluru",
-    points: [], // TODO: add 1–3 bullets on what you're building at Korza
+    // Generic bullets — replace with specifics when you can share them.
+    points: [
+      "Building LLM-powered agents and workflows that automate real business processes end to end.",
+      "Designing the retrieval, evaluation and guardrail layers that make agent output reliable enough for production.",
+      "Taking AI features from prototype to production, from prompt and tool design to deployment and monitoring.",
+    ],
+    tags: ["LLM Agents", "RAG", "Evals", "Python"],
   },
   {
     company: "PhonePe — Share.Market",
