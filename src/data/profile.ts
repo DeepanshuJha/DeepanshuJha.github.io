@@ -38,13 +38,12 @@ export const experience: Job[] = [
     title: "AI Engineer",
     period: "Oct 2026 – Present",
     location: "Bengaluru",
-    // Generic bullets — replace with specifics when you can share them.
     points: [
-      "Building LLM-powered agents and workflows that automate real business processes end to end.",
-      "Designing the retrieval, evaluation and guardrail layers that make agent output reliable enough for production.",
-      "Taking AI features from prototype to production, from prompt and tool design to deployment and monitoring.",
+      "Building AI-agent governance tooling: a Python service that recommends access policies for enterprise AI agents, cutting down repetitive human approvals.",
+      "Led its integration into an enterprise platform, from design to a live dev deployment in about 3 weeks, and defined the contracts every team built against.",
+      "Designed it to be secure by default: tenant-isolated, read-only data access, short-lived service tokens, scanned images and Helm/GitOps deployment on Azure.",
     ],
-    tags: ["LLM Agents", "RAG", "Evals", "Python"],
+    tags: ["Python", "AI Governance", "Postgres", "Azure", "Helm"],
   },
   {
     company: "PhonePe — Share.Market",
