@@ -15,7 +15,8 @@ export const profile = {
     "Earlier I was at Flipkart, where I led the Health+ platform serving 5M users, and at Airbus. I'm a competitive programmer at heart: I care about data structures, low-level design, and code that holds up under load.",
   ],
   email: "deepanshu.kumar.jha@gmail.com",
-  resumeUrl: "", // TODO: drop resume.pdf in /public and set to "/resume.pdf"
+  // Public copy of the resume (no phone number). Regenerate from resume/resume.html.
+  resumeUrl: "/resume.pdf",
   links: {
     github: "https://github.com/DeepanshuJha",
     linkedin: "https://www.linkedin.com/in/deepanshujha/",
