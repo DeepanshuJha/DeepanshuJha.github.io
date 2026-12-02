@@ -1,24 +1,32 @@
 ---
-// "Agent boot" intro: plays once per browser session, skippable,
-// and skipped entirely for prefers-reduced-motion.
+// "Agent boot" intro. Plays once per browser session and is skippable.
+// - The overlay only shows when the inline <head> script added `intro-play`
+//   to <html>, so visitors without JavaScript never see it.
+// - A CSS-only failsafe hides it after a few seconds even if this module
+//   script never runs (old browser, blocked script, runtime error).
+// - With prefers-reduced-motion, it shows a static version and fades out.
 ---
 
 <div id="intro" aria-hidden="true">
   <div class="term" id="intro-term"></div>
-  <p class="hint">click or press any key to skip</p>
+  <p class="hint">tap or press any key to skip</p>
 </div>
 
 <style is:global>
-  #intro {
+  #intro { display: none; }
+  .intro-play #intro {
     position: fixed; inset: 0; z-index: 100;
     background: #050507; color: #e4e4e7;
     display: flex; align-items: center; justify-content: center;
     clip-path: inset(0 0 0 0);
-    transition: clip-path .7s cubic-bezier(.7, 0, .2, 1);
+    transition: clip-path .7s cubic-bezier(.7, 0, .2, 1), opacity .5s ease;
+    animation: intro-failsafe .5s ease 4s forwards;
   }
-  .intro-seen #intro { display: none; }
-  html.intro-playing { overflow: hidden; }
+  @keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
+  html.intro-lock { overflow: hidden; }
   #intro.out { clip-path: inset(0 0 100% 0); pointer-events: none; }
+  .intro-reduced #intro { transition: opacity .5s ease; }
+  .intro-reduced #intro.out { clip-path: none; opacity: 0; }
   #intro .term {
     font-family: var(--font-mono); font-size: 15px; line-height: 1.9;
     width: min(560px, calc(100vw - 32px));
@@ -34,7 +42,7 @@
     font-family: var(--font-mono); font-size: 11px; color: #52525b; letter-spacing: .1em;
   }
   @keyframes intro-blink { 50% { opacity: 0; } }
-  @media (max-width: 480px) { #intro .term { font-size: 12.5px; } }
+  @media (max-width: 480px) { #intro .term { font-size: 13px; } }
 </style>
 
 <script>
@@ -42,43 +50,63 @@
   const term = document.getElementById("intro-term");
   const root = document.documentElement;
 
-  if (el && term && !root.classList.contains("intro-seen")) {
-    root.classList.add("intro-playing");
+  if (el && term && root.classList.contains("intro-play")) {
+    // Take over from the CSS failsafe now that the script is running.
+    el.style.animation = "none";
+    root.classList.add("intro-lock");
     try { sessionStorage.setItem("intro-seen", "1"); } catch {}
 
+    const reduced = root.classList.contains("intro-reduced");
+    const narrow = window.innerWidth < 480;
     let skipped = false;
     const skip = () => { skipped = true; };
     el.addEventListener("click", skip);
     window.addEventListener("keydown", skip, { once: true });
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-    const lines: [string, string][] = [
-      ["$ ", "boot deepanshu.ai"],
-      ["", "<span class='dim'>loading context ·</span> 6 yrs · 5 companies · 10M+ users"],
-      ["", "<span class='dim'>spawning agents ·</span> [planner] [retriever] [judge] <span class='ok'>✓</span>"],
-      ["", "<span class='dim'>eval ·</span> all checks passed <span class='ok'>✓</span>"],
-      ["", "<span class='ok'>ready.</span>"],
-    ];
+    const cmd = "boot deepanshu.ai";
+    const lines = narrow
+      ? [
+          "<span class='dim'>context ·</span> 6 yrs · 10M+ users",
+          "<span class='dim'>agents ·</span> planner retriever judge <span class='ok'>✓</span>",
+          "<span class='dim'>eval ·</span> all checks passed <span class='ok'>✓</span>",
+          "<span class='ok'>ready.</span>",
+        ]
+      : [
+          "<span class='dim'>loading context ·</span> 6 yrs · 5 companies · 10M+ users",
+          "<span class='dim'>spawning agents ·</span> [planner] [retriever] [judge] <span class='ok'>✓</span>",
+          "<span class='dim'>eval ·</span> all checks passed <span class='ok'>✓</span>",
+          "<span class='ok'>ready.</span>",
+        ];
+    const addRow = (html: string) => {
+      const row = document.createElement("div");
+      row.innerHTML = html;
+      term.appendChild(row);
+      return row;
+    };
 
     (async () => {
-      for (const [prefix, text] of lines) {
-        if (skipped) break;
-        const row = document.createElement("div");
-        term.appendChild(row);
-        if (prefix) {
-          for (let i = 0; i <= text.length && !skipped; i++) {
-            row.innerHTML = `<span class='ok'>${prefix}</span>${text.slice(0, i)}<span class='caret'></span>`;
-            await sleep(28);
-          }
-          row.innerHTML = `<span class='ok'>${prefix}</span>${text}`;
-        } else {
-          await sleep(260);
-          row.innerHTML = text;
+      if (reduced) {
+        // Static version: everything at once, short hold, gentle fade.
+        addRow(`<span class='ok'>$ </span>${cmd}`);
+        lines.forEach(addRow);
+        await sleep(1200);
+      } else {
+        const row = addRow("");
+        for (let i = 0; i <= cmd.length && !skipped; i++) {
+          row.innerHTML = `<span class='ok'>$ </span>${cmd.slice(0, i)}<span class='caret'></span>`;
+          await sleep(28);
         }
+        row.innerHTML = `<span class='ok'>$ </span>${cmd}`;
+        for (const line of lines) {
+          if (skipped) break;
+          await sleep(260);
+          addRow(line);
+        }
+        if (!skipped) await sleep(350);
       }
-      if (!skipped) await sleep(350);
       el.classList.add("out");
-      root.classList.remove("intro-playing");
+      root.classList.remove("intro-lock");
       await sleep(750);
       el.remove();
     })();

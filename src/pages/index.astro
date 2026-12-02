@@ -45,6 +45,11 @@ const year = new Date().getFullYear();
         </button>
       </nav>
     </div>
+    <nav aria-label="Sections" class="flex gap-5 overflow-x-auto px-4 pb-2.5 text-sm text-[var(--muted)] [scrollbar-width:none] sm:hidden">
+      {nav.map(([label, href]) => (
+        <a href={href} class="shrink-0 transition hover:text-[var(--text)]">{label}</a>
+      ))}
+    </nav>
   </header>
 
   <main id="top" class="mx-auto max-w-5xl px-4 sm:px-6">
@@ -78,7 +83,7 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- About -->
-    <section id="about" class="reveal scroll-mt-20 py-16">
+    <section id="about" class="reveal scroll-mt-28 sm:scroll-mt-20 py-16">
       <h3 class="section-title mb-8 flex items-center gap-3 text-2xl font-bold">
         <span class="font-mono text-base text-[var(--accent)]">01.</span> About
       </h3>
@@ -97,7 +102,7 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- Experience -->
-    <section id="experience" class="reveal scroll-mt-20 py-16">
+    <section id="experience" class="reveal scroll-mt-28 sm:scroll-mt-20 py-16">
       <h3 class="mb-8 flex items-center gap-3 text-2xl font-bold">
         <span class="font-mono text-base text-[var(--accent)]">02.</span> Experience
       </h3>
@@ -131,7 +136,7 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- Projects -->
-    <section id="projects" class="reveal scroll-mt-20 py-16">
+    <section id="projects" class="reveal scroll-mt-28 sm:scroll-mt-20 py-16">
       <h3 class="mb-8 flex items-center gap-3 text-2xl font-bold">
         <span class="font-mono text-base text-[var(--accent)]">03.</span> Projects
       </h3>
@@ -165,7 +170,7 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- Skills & achievements -->
-    <section id="skills" class="reveal scroll-mt-20 py-16">
+    <section id="skills" class="reveal scroll-mt-28 sm:scroll-mt-20 py-16">
       <h3 class="mb-8 flex items-center gap-3 text-2xl font-bold">
         <span class="font-mono text-base text-[var(--accent)]">04.</span> Skills & Achievements
       </h3>
@@ -193,7 +198,7 @@ const year = new Date().getFullYear();
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="reveal scroll-mt-20 py-24 text-center">
+    <section id="contact" class="reveal scroll-mt-28 sm:scroll-mt-20 py-24 text-center">
       <p class="font-mono text-sm text-[var(--accent)]">05. What's next?</p>
       <h3 class="mt-3 text-4xl font-bold">Get in touch</h3>
       <p class="mx-auto mt-4 max-w-xl text-[var(--muted)]">
@@ -219,15 +224,20 @@ const year = new Date().getFullYear();
     © {year} {profile.name} · Built with Astro
   </footer>
 
-  <script>
-    document.getElementById("theme-toggle")?.addEventListener("click", () => {
-      const dark = document.documentElement.classList.toggle("dark");
-      try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch {}
-    });
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))),
-      { threshold: 0.1 }
-    );
-    document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  <script is:inline>
+    (function () {
+      var toggle = document.getElementById("theme-toggle");
+      if (toggle) toggle.addEventListener("click", function () {
+        var dark = document.documentElement.classList.toggle("dark");
+        try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+      });
+      var els = document.querySelectorAll(".reveal");
+      var show = function (el) { el.classList.add("in"); };
+      if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) { show(e.target); io.unobserve(e.target); } });
+      }, { rootMargin: "0px 0px -10% 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    })();
   </script>
 </Layout>
