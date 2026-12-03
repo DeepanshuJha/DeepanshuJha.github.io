@@ -181,3 +181,44 @@ export const education = {
   period: "2016 – 2020",
   note: "CGPA 9.36 / 10 · Branch Head, Computer Dept.",
 };
+
+// ── Building now: a featured personal project shown at the top of Projects ──
+export const nowBuilding = {
+  name: "TradeAI",
+  status: "In progress · private repo",
+  summary:
+    "A personal market watcher for India and US markets, plus gold and Bitcoin. Claude reads market news, rule-based playbooks check the price action, and a risk layer sizes the idea before it lands on Telegram as a short nudge: one stock, one action, a stop and a target.",
+  detail:
+    "It runs in shadow mode first: every nudge is paper-traded across three virtual portfolios (the engine, my own picks, and a buy-and-hold benchmark) with realistic fills and costs, so the data decides whether it earns real money.",
+  pipeline: [
+    { step: "Collect", note: "Prices + news feeds" },
+    { step: "Think", note: "Claude + playbooks + risk" },
+    { step: "Tell", note: "Telegram nudges" },
+    { step: "Journal", note: "SQLite outcomes" },
+  ],
+  tags: ["Python", "Claude API", "LLM agents", "Telegram bot", "SQLite", "Paper trading"],
+};
+
+// ── Beyond work ──
+export const chess = {
+  // TODO: set your Chess.com username to show live ratings (leave "" to hide them)
+  username: "",
+  blurb: "Currently hooked on chess. I play on Chess.com and work through puzzles; it's my favourite way to practise thinking a few moves ahead.",
+};
+
+export type Hobby = { title: string; icon: string; blurb: string; link?: { label: string; href: string } };
+
+export const hobbies: Hobby[] = [
+  {
+    title: "Competitive programming",
+    icon: "</>",
+    blurb: "A competitive programmer at heart. I worked through the CSES problem set and enjoy algorithmic puzzles; it keeps my fundamentals sharp.",
+    link: { label: "CSES solutions", href: "https://github.com/DeepanshuJha/cses-solve" },
+  },
+  {
+    title: "Helping engineers grow",
+    icon: "↗",
+    blurb: "I review resumes and help engineers prepare for interviews, mostly for backend and AI roles.",
+    link: { label: "Reach out on LinkedIn", href: "https://www.linkedin.com/in/deepanshujha/" },
+  },
+];

@@ -9,6 +9,9 @@ import {
   achievements,
   skills,
   education,
+  nowBuilding,
+  chess,
+  hobbies,
 } from "../data/profile";
 
 const isTodo = (s: string) => s.trim().startsWith("TODO");
@@ -17,6 +20,7 @@ const nav = [
   ["Experience", "#experience"],
   ["Projects", "#projects"],
   ["Skills", "#skills"],
+  ["Beyond work", "#beyond"],
   ["Contact", "#contact"],
 ];
 const year = new Date().getFullYear();
@@ -140,6 +144,46 @@ const year = new Date().getFullYear();
       <h3 class="mb-8 flex items-center gap-3 text-2xl font-bold">
         <span class="font-mono text-base text-[var(--accent)]">03.</span> Projects
       </h3>
+
+      <!-- Building now -->
+      <article class="relative mb-8 overflow-hidden rounded-2xl border border-[var(--accent)]/50 bg-[var(--surface)] p-6 sm:p-8">
+        <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[var(--accent)] opacity-10 blur-3xl"></div>
+        <div class="relative">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--accent)]">
+              <span class="relative flex h-2 w-2">
+                <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--accent)] opacity-60 motion-reduce:hidden"></span>
+                <span class="relative inline-flex h-2 w-2 rounded-full bg-[var(--accent)]"></span>
+              </span>
+              Building now
+            </span>
+            <span class="rounded-full border border-[var(--border)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">{nowBuilding.status}</span>
+          </div>
+          <h4 class="mt-4 text-2xl font-bold">{nowBuilding.name}</h4>
+          <p class="mt-3 max-w-3xl leading-relaxed text-[var(--muted)]">{nowBuilding.summary}</p>
+
+          <ol class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {nowBuilding.pipeline.map((s, i) => (
+              <li class="relative rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+                <p class="font-mono text-[11px] text-[var(--accent)]">0{i + 1}</p>
+                <p class="mt-1 font-semibold">{s.step}</p>
+                <p class="mt-0.5 text-xs text-[var(--muted)]">{s.note}</p>
+                {i < nowBuilding.pipeline.length - 1 && (
+                  <span aria-hidden="true" class="absolute -right-2.5 top-1/2 hidden -translate-y-1/2 text-[var(--accent)] sm:block">→</span>
+                )}
+              </li>
+            ))}
+          </ol>
+
+          <p class="mt-6 max-w-3xl text-sm leading-relaxed text-[var(--muted)]">{nowBuilding.detail}</p>
+          <div class="mt-5 flex flex-wrap gap-2">
+            {nowBuilding.tags.map((t) => (
+              <span class="rounded-full bg-[var(--accent-soft)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--accent)]">{t}</span>
+            ))}
+          </div>
+        </div>
+      </article>
+
       <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {projects.map((p) => (
           <a
@@ -197,9 +241,68 @@ const year = new Date().getFullYear();
       </div>
     </section>
 
+    <!-- Beyond work -->
+    <section id="beyond" class="reveal scroll-mt-28 sm:scroll-mt-20 py-16">
+      <h3 class="mb-8 flex items-center gap-3 text-2xl font-bold">
+        <span class="font-mono text-base text-[var(--accent)]">05.</span> Beyond work
+      </h3>
+      <div class="grid gap-5 md:grid-cols-3">
+        <!-- Chess (live ratings from the Chess.com public API when a username is set) -->
+        <article
+          id="chess-card"
+          data-user={chess.username}
+          class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 md:row-span-2"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-3xl leading-none text-[var(--accent)]" aria-hidden="true">♞</span>
+            <span class="font-mono text-[11px] text-[var(--muted)]">Chess.com</span>
+          </div>
+          <h4 class="mt-4 font-semibold">Chess</h4>
+          <p class="mt-2 text-sm leading-relaxed text-[var(--muted)]">{chess.blurb}</p>
+          {chess.username && (
+            <>
+              <dl id="chess-ratings" class="mt-5 grid grid-cols-2 gap-3" hidden>
+                {[["rapid", "Rapid"], ["blitz", "Blitz"], ["bullet", "Bullet"], ["puzzles", "Puzzles"]].map(([k, label]) => (
+                  <div class="rounded-lg border border-[var(--border)] bg-[var(--bg)] p-3">
+                    <dt class="font-mono text-[11px] uppercase tracking-wider text-[var(--muted)]">{label}</dt>
+                    <dd class="mt-1 text-xl font-bold" data-rating={k}>–</dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href={`https://www.chess.com/member/${chess.username}`}
+                target="_blank"
+                rel="noopener"
+                class="mt-5 inline-block font-mono text-sm text-[var(--accent)] hover:underline"
+              >
+                Challenge me @{chess.username} →
+              </a>
+            </>
+          )}
+        </article>
+
+        {hobbies.map((h) => (
+          <article class="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 md:col-span-2">
+            <div class="flex items-start gap-4">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] font-mono text-sm font-semibold text-[var(--accent)]" aria-hidden="true">{h.icon}</span>
+              <div>
+                <h4 class="font-semibold">{h.title}</h4>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">{h.blurb}</p>
+                {h.link && (
+                  <a href={h.link.href} target="_blank" rel="noopener" class="mt-3 inline-block font-mono text-sm text-[var(--accent)] hover:underline">
+                    {h.link.label} →
+                  </a>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <!-- Contact -->
     <section id="contact" class="reveal scroll-mt-28 sm:scroll-mt-20 py-24 text-center">
-      <p class="font-mono text-sm text-[var(--accent)]">05. What's next?</p>
+      <p class="font-mono text-sm text-[var(--accent)]">06. What's next?</p>
       <h3 class="mt-3 text-4xl font-bold">Get in touch</h3>
       <p class="mx-auto mt-4 max-w-xl text-[var(--muted)]">
         Whether it's a role, a collaboration, or a resume review — my inbox is open.
@@ -223,6 +326,32 @@ const year = new Date().getFullYear();
     </div>
     © {year} {profile.name} · Built with Astro
   </footer>
+
+  <script is:inline>
+    (function () {
+      var card = document.getElementById("chess-card");
+      var user = card && card.dataset.user;
+      if (!user || !window.fetch) return;
+      fetch("https://api.chess.com/pub/player/" + encodeURIComponent(user.toLowerCase()) + "/stats")
+        .then(function (r) { if (!r.ok) throw r; return r.json(); })
+        .then(function (d) {
+          var vals = {
+            rapid: d.chess_rapid && d.chess_rapid.last && d.chess_rapid.last.rating,
+            blitz: d.chess_blitz && d.chess_blitz.last && d.chess_blitz.last.rating,
+            bullet: d.chess_bullet && d.chess_bullet.last && d.chess_bullet.last.rating,
+            puzzles: d.tactics && d.tactics.highest && d.tactics.highest.rating,
+          };
+          var any = false;
+          card.querySelectorAll("[data-rating]").forEach(function (el) {
+            var v = vals[el.dataset.rating];
+            if (v) { el.textContent = v; any = true; }
+            else el.parentElement.hidden = true;
+          });
+          if (any) document.getElementById("chess-ratings").hidden = false;
+        })
+        .catch(function () {});
+    })();
+  </script>
 
   <script is:inline>
     (function () {
