@@ -201,8 +201,8 @@ export const nowBuilding = {
 
 // ── Beyond work ──
 export const chess = {
-  // TODO: set your Chess.com username to show live ratings (leave "" to hide them)
-  username: "",
+  // Chess.com username; ratings load live in the browser (set "" to hide them)
+  username: "djjjj190597",
   blurb: "Currently hooked on chess. I play on Chess.com and work through puzzles; it's my favourite way to practise thinking a few moves ahead.",
 };
 
