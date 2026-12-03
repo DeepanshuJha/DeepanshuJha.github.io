@@ -54,3 +54,38 @@ body {
   .js .reveal { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ── TradeAI pipeline flow: a pulse travels box → arrow → box, left to right ──
+   Cycle = 4 steps × 0.6s. Box i lights at i×0.6s; the arrow after it fires 0.3s later. */
+.flow-dash { animation: flow-dash 0.8s linear infinite; }
+@keyframes flow-dash { to { stroke-dashoffset: -10; } }
+
+.flow-dot {
+  opacity: 0;
+  filter: drop-shadow(0 0 3px currentColor);
+  animation: flow-dot 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.6s + 0.3s);
+}
+@keyframes flow-dot {
+  0%   { transform: translateX(0);    opacity: 0; }
+  3%   { opacity: 1; }
+  22%  { transform: translateX(19px); opacity: 1; }
+  25%  { transform: translateX(19px); opacity: 0; }
+  100% { transform: translateX(19px); opacity: 0; }
+}
+
+.flow-box {
+  animation: flow-box 2.4s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.6s);
+}
+@keyframes flow-box {
+  0%, 30%, 100% { border-color: var(--border); box-shadow: none; }
+  8% {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 0 18px -4px var(--accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash, .flow-dot, .flow-box { animation: none; }
+}
